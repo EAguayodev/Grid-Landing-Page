@@ -5,26 +5,27 @@
 }
 
 :root {
-	--White: hsl(0, 0%, 100%);
+	--White: #ffffff;
 
-	--Blue-200: hsl(224, 100%, 95%);
-	--Blue-400: hsl(220, 100%, 64%);
-	--Blue-600: hsl(228, 100%, 60%);
-	--Blue-700: hsl(228, 99%, 58%);
+	--Blue-200: #e5ecff;
+	--Blue-400: #4785ff;
+	--Blue-600: #335cff;
+	--Blue-700: #2a54fe;
 
-	--Black: hsl(0, 0%, 0%);
+	--Black: #000000;
 
 	--inter-font: "Inter", sans-serif;
 }
 
 body {
+	background-color: var(--Blue-700);
 	font-family: var(--inter-font);
 }
 
 .logo {
+	color: var(--White);
 	font-size: 0.875rem;
 	font-weight: 700;
-	color: inherit;
 	text-decoration: none;
 }
 
@@ -35,43 +36,225 @@ body {
 	align-items: center;
 	justify-content: space-between;
 	padding: 1rem 1.5rem;
+	border-bottom: 1px solid var(--Blue-400);
 }
 
 .nav-menu {
-	display: flex;
+	display: none;
 	flex-basis: 100%;
 	flex-direction: column;
 	align-items: center;
 	gap: 1.5rem;
 	list-style: none;
+	overflow-y: auto;
 	padding: 1.5rem 0 0;
+	background-color: var(--Blue-700);
+	position: absolute;
+	top: 4rem;
+	translate: 0 -100%;
+	clip-path: inset(100% 0 0 0);
+	transition: translate 0.3s ease, clip-path 0.3s ease,
+		overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+	margin: 0;
+	border: 0;
+	width: 100%;
+}
+
+.nav-menu:popover-open {
+	display: flex;
+	translate: 0 0;
+	clip-path: inset(0);
+}
+
+.nav-menu a {
+	display: block;
+	padding: 0.75rem 0;
+	color: var(--White);
+	text-decoration: none;
+}
+
+.nav-menu a:hover {
+	text-decoration: underline;
+}
+
+.nav-menu a:hover {
+	text-decoration: underline;
+}
+
+@starting-style {
+	.nav-menu:popover-open {
+		translate: 0 -100%;
+		clip-path: inset(100% 0 0 0);
+	}
+}
+
+.nav-menu li a {
+	color: var(--White);
+	font-size: 2rem;
+	font-weight: 700;
+	text-decoration: none;
 }
 
 .menu-toggle {
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	padding: 0;
 	background: none;
 	border: 0;
 	cursor: pointer;
 }
 
-.attribution {
-	font-size: 11px;
-	text-align: center;
-}
-.attribution a {
-	color: hsl(228, 45%, 44%);
+.hamburger-close,
+.navbar:has(.nav-menu:popover-open) .hamburger-open {
+	display: none;
 }
 
-.footer-copy {
+.navbar:has(.nav-menu:popover-open) .hamburger-close {
+	display: block;
+}
+
+.g-box-1 {
+	height: 342px;
+	padding: 1rem 1.5rem;
+	border-bottom: 1px solid var(--Blue-400);
+}
+
+.grid-row {
+	border: 1px solid var(--Blue-700);
+}
+
+.grid-row h1 {
+	color: var(--White);
+	font-size: 2.75rem;
+	font-weight: 400;
+	margin-bottom: 2rem;
+}
+
+.row-description {
+	color: var(--Blue-200);
+	font-size: 1.063rem;
+	line-height: 28px;
+	width: 311px;
+}
+
+.outcome-title {
+	color: var(--White);
+	font-size: 1.063rem;
+}
+
+.outcome-description {
+	color: var(--Blue-200);
 	font-size: 0.875rem;
 }
 
+.stats {
+	border-bottom: 1px solid var(--Blue-400);
+	padding: 1rem 1rem;
+	display: flex;
+	flex-direction: column;
+	height: 328px;
+	justify-content: space-between;
+}
+
+.stats:nth-child(odd) {
+	border-bottom: 1px solid var(--Blue-400);
+}
+
+.stats:hover {
+	background-color: var(--Blue-600);
+	cursor: pointer;
+}
+
+.stats-header {
+	display: flex;
+	justify-content: space-between;
+}
+
+.stats-header p {
+	color: var(--White);
+	font-size: 2.25rem;
+}
+
+.attribution {
+	font-size: 0.6875rem;
+	text-align: center;
+}
+.attribution a {
+	color: #ffffff;
+}
+
+footer {
+	padding: 1rem 1rem;
+}
+
+.footer-copy {
+	color: var(--White);
+	font-size: 0.875rem;
+}
+
+/* Tablet */
 @media (min-width: 768px) {
+	.navbar {
+		flex-wrap: nowrap;
+	}
+
+	.nav-menu {
+		width: 396px;
+		height: 1264px;
+		translate: 0 -400%;
+		clip-path: inset(0);
+	}
+
+	@starting-style {
+		.nav-menu:popover-open {
+			translate: 100% 0;
+			clip-path: inset(0);
+		}
+	}
+	.row-description {
+		width: 397px;
+	}
+
+	.grid-row h1 {
+		width: 430px;
+	}
+
+	.stats {
+		border-left: 1px solid var(--Blue-400);
+	}
 	.attribution {
 		font-size: 14px;
+	}
+
+	.grid-stats {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.footer-row {
+		display: flex;
+		justify-content: space-between;
+	}
+}
+
+@media (min-width: 1200px) {
+	.nav-menu {
+		height: 728px;
+	}
+	.g-box-1 {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.grid-row h1 {
+		font-size: 3.75rem;
+	}
+
+	.grid-row {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	footer {
+		height: 72px;
 	}
 }
