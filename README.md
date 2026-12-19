@@ -29,40 +29,51 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Github]()
+- Solution URL: [Github](https://github.com/EAguayodev/Grid-Landing-Page)
 - Live Site URL: [Netlify](https://grid-landing-page-stats.netlify.app/)
 
 ## My process
 
+Hand off (AI drafts, I review):
+
+- Boilerplate and repetitive CSS, such as resets, spacing and transitions.
+  Unfamiliar syntax, such as the popover attribute, :has() and @starting-style, where I need a working example fast.
+- Testing a layout at several screen widths using mobile first approach.
+
+Pair (we go back and forth):
+
+- Turning a design spec into code, like the menu sizes per screen width.
+- Debugging when the result doesn't match what I see.
+
+Keep for myself:
+
+- Reading the design and deciding the breakpoints.
+- Deciding what "done" looks like.
+- Checking the result in the browser instead of trusting it.
+
 ### Built with
 
 - Semantic HTML5 markup
-- CSS custom properties
+- CSS
 - Flexbox
 - CSS Grid
 - Mobile-first workflow
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+- Specific outcomes beat vague requests. Giving success criteria, like "no JavaScript" and exact sizes per screen, gave results much closer to the first try.
+- Share my real code. When I re-pasted my own markup, it showed my HTML was missing attributes the CSS needed.
+- Ambiguity needs clarifying. An unclear request like the overlay color had to be guessed at, so being precise saves rounds.
+- Verify before trusting. When the menu appeared to land on the wrong side, the cause was a cached or older version of my file, not the code. Testing in my own browser settled it.
 
 ### Continued development
 
-### Useful resources
-
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
+My goal is to keep learning where AI works best as a pair programmer. For each task I'll note what I handed off, what I kept, and how much I had to fix, so I can tell where it saves time and where doing it myself builds more skill.
 
 ### AI Collaboration
 
-Describe how you used AI tools (if any) during this project. This helps demonstrate your ability to work effectively with AI assistants.
-
-- What tools did you use (e.g., ChatGPT, Claude, GitHub Copilot)?
-- How did you use them (e.g., debugging, generating boilerplate, brainstorming solutions)?
-- What worked well? What didn't?
+Used Claude code to hand off making the menu, and css to make the hamburger menu function for all devices.
 
 ## Author
 
 - Frontend Mentor - [@EAguayodev](https://www.frontendmentor.io/profile/EAguayode)
-
-## Acknowledgments

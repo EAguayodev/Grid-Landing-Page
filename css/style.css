@@ -15,6 +15,9 @@
 	--Black: #000000;
 
 	--inter-font: "Inter", sans-serif;
+
+	--header-height: 4.75rem;
+	--header-bg: var(--Blue-700);
 }
 
 body {
@@ -29,6 +32,12 @@ body {
 	text-decoration: none;
 }
 
+.header {
+	position: sticky;
+	top: 0;
+	background-color: var(--header-bg);
+}
+
 .navbar {
 	position: relative;
 	display: flex;
@@ -37,6 +46,7 @@ body {
 	justify-content: space-between;
 	padding: 1rem 1.5rem;
 	border-bottom: 1px solid var(--Blue-400);
+	height: 100%;
 }
 
 .nav-menu {
@@ -49,9 +59,9 @@ body {
 	overflow-y: auto;
 	padding: 1.5rem 0 0;
 	background-color: var(--Blue-700);
-	position: absolute;
-	top: 4rem;
-	translate: 0 -100%;
+	position: fixed;
+	top: 3.5rem;
+	translate: 0 100%;
 	clip-path: inset(100% 0 0 0);
 	transition: translate 0.3s ease, clip-path 0.3s ease,
 		overlay 0.3s allow-discrete, display 0.3s allow-discrete;
@@ -77,8 +87,22 @@ body {
 	text-decoration: underline;
 }
 
-.nav-menu a:hover {
-	text-decoration: underline;
+.nav-menu::backdrop {
+	background: var(--Black);
+	opacity: 0;
+	transition: opacity 0.3s ease, overlay 0.3s allow-discrete,
+		display 0.3s allow-discrete;
+	top: var(--header-height);
+}
+
+.nav-menu:popover-open::backdrop {
+	opacity: 0.5;
+}
+
+@starting-style {
+	.nav-menu:popover-open::backdrop {
+		opacity: 0;
+	}
 }
 
 @starting-style {
@@ -196,18 +220,34 @@ footer {
 	}
 
 	.nav-menu {
+		left: 0;
+		right: 0;
+		inset: var(--header-height) 0 auto auto;
+		right: 0; /* pinned to the right edge */
 		width: 396px;
 		height: 1264px;
-		translate: 0 -400%;
+		translate: 100% 0;
 		clip-path: inset(0);
+	}
+
+	.nav-menu::backdrop {
+		background: var(--Black);
+		opacity: 0;
+		transition: opacity 0.3s ease, overlay 0.3s allow-discrete,
+			display 0.3s allow-discrete;
+	}
+
+	.nav-menu:popover-open::backdrop {
+		opacity: 0.5;
 	}
 
 	@starting-style {
 		.nav-menu:popover-open {
-			translate: 100% 0;
+			translate: 200% 0;
 			clip-path: inset(0);
 		}
 	}
+
 	.row-description {
 		width: 397px;
 	}
